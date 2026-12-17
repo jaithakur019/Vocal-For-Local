@@ -1,0 +1,6 @@
+{
+  "name": "Vocal For Local",
+  "description": "Multi-service SaaS invoice generator for local businesses, consultants, and freelancers to manage billing, clients, services, and PDF invoices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
