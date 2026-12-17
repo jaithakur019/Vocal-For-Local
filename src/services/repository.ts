@@ -167,8 +167,14 @@ function formatSupabaseError(err: unknown, fallback: string): string {
   if (msg.toLowerCase().includes('user already registered')) {
     return 'An account with this email already exists. Please sign in instead.';
   }
-  if (msg.toLowerCase().includes('rate limit')) {
-    return 'Too many attempts. Please wait a moment and try again.';
+  if (code === 'over_email_send_rate_limit' || msg.toLowerCase().includes('email rate limit')) {
+    return 'We could not send your verification email right now. Please try again in a few minutes.';
+  }
+  if (code === 'email_address_not_authorized') {
+    return 'We could not send a verification email to this address yet. Please try again later or contact support.';
+  }
+  if (code === 'over_request_rate_limit' || msg.toLowerCase().includes('rate limit')) {
+    return 'Please wait a few seconds before trying again.';
   }
   return msg || fallback;
 }
